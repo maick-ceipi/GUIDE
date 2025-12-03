@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Utilisateur - Plateforme Troisième Plaque DGTT</title>
+    <style>
+        /* Variables CSS */
+        :root {
+            --color-primary: #50C786;
+            --color-green: #009639;
+            --color-yellow: #FBDE4A;
+            --color-red: #DC241F;
+            --color-dark: #1a1a1a;
+            --color-gray: #666;
+            --color-light-gray: #f5f5f5;
+            --color-white: #ffffff;
+            --color-border: #e0e0e0;
+        }
+
+        /* Reset et Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--color-dark);
+            background-color: var(--color-white);
+        }
+
+        /* En-tête Officiel */
+        .official-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px 40px;
+            border-bottom: 4px solid var(--color-primary);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .armoiries {
+            width: 80px;
+            height: auto;
+        }
+
+        .ministry-info {
+            text-align: left;
+        }
+
+        .republic-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: var(--color-dark);
+        }
+
+        .motto {
+            font-style: italic;
+            color: var(--color-gray);
+            margin: 5px 0;
+        }
+
+        .ministry-name {
+            font-size: 0.9em;
+            color: var(--color-gray);
+            max-width: 300px;
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .logo-dgtt {
+            width: 100px;
+            height: auto;
+        }
+
+        /* Barre Tricolore */
+        .tricolor-bar {
+            height: 8px;
+            display: flex;
+        }
+
+        .tricolor-bar .green { background: var(--color-green); flex: 1; }
+        .tricolor-bar .yellow { background: var(--color-yellow); flex: 1; }
+        .tricolor-bar .red { background: var(--color-red); flex: 1; }
+
+        /* Titre du Document */
+        .document-title {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--color-dark);
+            color: var(--color-white);
+        }
+
+        .document-title h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .document-title .subtitle {
+            font-size: 1.1em;
+            color: var(--color-primary);
+        }
+
+        .document-title .version {
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #aaa;
+        }
+
+        /* Navigation / Table des matières */
+        .toc {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px 40px;
+            background: var(--color-light-gray);
+            border-radius: 10px;
+        }
+
+        .toc h2 {
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        .toc-list {
+            list-style: none;
+            columns: 2;
+            column-gap: 40px;
+        }
+
+        .toc-list li {
+            padding: 8px 0;
+            border-bottom: 1px dotted var(--color-border);
+        }
+
+        .toc-list a {
+            color: var(--color-dark);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .toc-list a:hover {
+            color: var(--color-primary);
+        }
+
+        .toc-list .section-number {
+            color: var(--color-primary);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Contenu Principal */
+        .main-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 40px;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 60px;
+            page-break-inside: avoid;
+        }
+
+        .section-header {
+            background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-green) 100%);
+            color: var(--color-white);
+            padding: 15px 25px;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 0;
+        }
+
+        .section-header h2 {
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-header .section-icon {
+            font-size: 1.3em;
+        }
+
+        .section-content {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            padding: 25px;
+        }
+
+        /* Sous-sections */
+        .subsection {
+            margin: 25px 0;
+        }
+
+        .subsection h3 {
+            color: var(--color-primary);
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .subsection h4 {
+            color: var(--color-dark);
+            font-size: 1.05em;
+            margin: 15px 0 10px 0;
+        }
+
+        /* Paragraphes */
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Listes */
+        ul, ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Tableaux */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid var(--color-border);
+        }
+
+        th {
+            background: var(--color-primary);
+            color: var(--color-white);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: var(--color-light-gray);
+        }
+
+        /* Boîtes d'information */
+        .info-box {
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .info-box.note {
+            background: #e7f5ff;
+            border-left: 4px solid #339af0;
+        }
+
+        .info-box.warning {
+            background: #fff9db;
+            border-left: 4px solid #fab005;
+        }
+
+        .info-box.danger {
+            background: #ffe3e3;
+            border-left: 4px solid var(--color-red);
+        }
+
+        .info-box.success {
+            background: #d3f9d8;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .info-box-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Captures d'écran (description textuelle) */
+        .screenshot {
+            background: var(--color-light-gray);
+            border: 2px dashed var(--color-border);
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 8px;
+            color: var(--color-gray);
+            font-style: italic;
+        }
+
+        .screenshot::before {
+            content: "📷 ";
+        }
+
+        /* Étapes numérotées */
+        .steps {
+            counter-reset: step-counter;
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .steps li {
+            counter-increment: step-counter;
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 20px;
+        }
+
+        .steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 35px;
+            height: 35px;
+            background: var(--color-primary);
+            color: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Badges de rôle */
+        .role-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 5px 5px 5px 0;
+        }
+
+        .role-badge.admin { background: #845ef7; color: white; }
+        .role-badge.chef { background: #339af0; color: white; }
+        .role-badge.agent { background: #20c997; color: white; }
+        .role-badge.main-agent { background: #fd7e14; color: white; }
+        .role-badge.pos { background: #e64980; color: white; }
+
+        /* Code inline */
+        code {
+            background: var(--color-light-gray);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+
+        /* Raccourcis clavier */
+        kbd {
+            background: var(--color-dark);
+            color: var(--color-white);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+
+        /* Pied de page */
+        .footer {
+            background: var(--color-dark);
+            color: var(--color-white);
+            padding: 30px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer .tricolor-bar {
+            max-width: 200px;
+            margin: 20px auto;
+        }
+
+        .footer p {
+            color: #aaa;
+            font-size: 0.9em;
+            margin: 5px 0;
+        }
+
+        .footer .contact {
+            margin-top: 20px;
+        }
+
+        /* Styles d'impression */
+        @media print {
+            body {
+                font-size: 11pt;
+            }
+
+            .official-header {
+                padding: 20px;
+            }
+
+            .document-title {
+                padding: 30px 20px;
+            }
+
+            .toc {
+                page-break-after: always;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .section-header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .no-print {
+                display: none;
+            }
+
+            a {
+                color: var(--color-dark);
+                text-decoration: none;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-left {
+                flex-direction: column;
+            }
+
+            .ministry-info {
+                text-align: center;
+            }
+
+            .toc-list {
+                columns: 1;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- En-tête Officiel -->
+    <header class="official-header">
+        <div class="header-content">
+            <div class="header-left">
+                <img src="guide-screenshots/armoiries-congo.svg" alt="Armoiries de la République du Congo" class="armoiries">
+                <div class="ministry-info">
+                    <div class="republic-name">République du Congo</div>
+                    <div class="motto">Unité - Travail - Progrès</div>
+                    <div class="ministry-name">Ministère des Transports, de l'Aviation Civile et de la Marine Marchande</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <img src="guide-screenshots/logo-dgtt.jpg" alt="Logo DGTT" class="logo-dgtt">
+            </div>
+        </div>
+    </header>
+
+    <!-- Barre Tricolore -->
+    <div class="tricolor-bar">
+        <div class="green"></div>
+        <div class="yellow"></div>
+        <div class="red"></div>
+    </div>
+
+    <!-- Titre du Document -->
+    <div class="document-title">
+        <h1>GUIDE UTILISATEUR</h1>
+        <div class="subtitle">Plateforme de Gestion des Troisièmes Plaques d'Immatriculation</div>
+        <div class="version">Version 1.0 - Décembre 2024</div>
+    </div>
+
+    <!-- Table des Matières -->
+    <nav class="toc">
+        <h2>📋 Table des Matières</h2>
+        <ul class="toc-list">
+            <li><a href="#introduction"><span class="section-number">1.</span> Introduction</a></li>
+            <li><a href="#acces"><span class="section-number">2.</span> Accès à la Plateforme</a></li>
+            <li><a href="#interface"><span class="section-number">3.</span> Interface Générale</a></li>
+            <li><a href="#admin"><span class="section-number">4.1</span> Guide Admin DGTT</a></li>
+            <li><a href="#chef"><span class="section-number">4.2</span> Guide Chef de Service</a></li>
+            <li><a href="#agent"><span class="section-number">4.3</span> Guide Agent DGTT</a></li>
+            <li><a href="#main-agent"><span class="section-number">4.4</span> Guide Agréé Principal</a></li>
+            <li><a href="#pos"><span class="section-number">4.5</span> Guide Point de Vente</a></li>
+            <li><a href="#procedures"><span class="section-number">5.</span> Procédures Détaillées</a></li>
+            <li><a href="#annexes"><span class="section-number">6.</span> Annexes</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenu Principal -->
+    <main class="main-content">
+
+        <!-- Section 1: Introduction -->
+        <section id="introduction" class="section">
+            <div class="section-header">
+                <h2><span class="section-icon">📖</span> 1. Introduction</h2>
+            </div>
+            <div class="section-content">
+                
+                <div class="subsection">
+                    <h3>1.1 Présentation de la Plateforme</h3>
+                    <p>
+                        La <strong>Plateforme Troisième Plaque</strong> est un système de gestion complet développé pour la 
+                        <strong>Direction Générale des Transports Terrestres (DGTT)</strong> de la République du Congo. 
+                        Elle permet de gérer l'ensemble du cycle de vie des plaques d'immatriculation : de leur réception 
+                        en stock jusqu'à leur installation sur les véhicules des citoyens.
+                    </p>
+                    <p>
+                        Ce système assure une traçabilité complète de chaque plaque grâce à des codes RFID et QR uniques, 
+                        garantissant ainsi la sécurité et l'authenticité des plaques d'immatriculation sur l'ensemble du 
+                        territoire national.
+                    </p>
+                </div>
+
+                <div class="subsection">
+                    <h3>1.2 Objectifs du Système</h3>
+                    <ul>
+                        <li><strong>Traçabilité complète</strong> : Suivi de chaque plaque de sa création à son installation</li>
+                        <li><strong>Distribution hiérarchique</strong> : Gestion de la chaîne DGTT → Agréés Principaux → Points de Vente → Citoyens</li>
+                        <li><strong>Sécurité renforcée</strong> : Codes RFID et QR uniques pour chaque plaque</li>
+                        <li><strong>Audit complet</strong> : Journalisation de toutes les opérations</li>
+                        <li><strong>Gestion des réclamations</strong> : Traitement des plaques perdues, volées ou endommagées</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>1.3 Rôles Utilisateurs</h3>
+                    <p>Le système gère <strong>5 rôles</strong> distincts avec des permissions spécifiques :</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rôle</th>
+                                <th>Description</th>
+                                <th>Responsabilités Principales</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="role-badge admin">Admin DGTT</span></td>
+                                <td>Administrateur système</td>
+                                <td>Gestion complète : utilisateurs, stock, audit, BI</td>
+                            </tr>
+                            <tr>
+                                <td><span class="role-badge chef">Chef de Service</span></td>
+                                <td>Superviseur DGTT</td>
+                                <td>Validation des installations, gestion réclamations</td>
+                            </tr>
+                            <tr>
+                                <td><span class="role-badge agent">Agent DGTT</span></td>
+                                <td>Agent opérationnel</td>
+                                <td>Enregistrement des réclamations citoyennes</td>
+                            </tr>
+                            <tr>
+                                <td><span class="role-badge main-agent">Agréé Principal</span></td>
+                                <td>Distributeur régional</td>
+                                <td>Gestion des points de vente, transfert de plaques</td>
+                            </tr>
+                            <tr>
+                                <td><span class="role-badge pos">Point de Vente</span></td>
+                                <td>Installateur</td>
+                                <td>Installation des plaques sur véhicules</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="subsection">
+                    <h3>1.4 Navigateurs Compatibles</h3>
+                    <p>La plateforme est compatible avec les navigateurs modernes suivants :</p>
+                    <ul>
+                        <li><strong>Google Chrome</strong> (version 90+) - Recommandé</li>
+                        <li><strong>Mozilla Firefox</strong> (version 88+)</li>
+                        <li><strong>Microsoft Edge</strong> (version 90+)</li>
+                        <li><strong>Safari</strong> (version 14+)</li>
+                    </ul>
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Recommandation</div>
+                        <p>Pour une expérience optimale, utilisez Google Chrome en version récente avec JavaScript activé.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>1.5 Prérequis Techniques</h3>
+                    <ul>
+                        <li>Connexion Internet stable</li>
+                        <li>Résolution d'écran minimale : 1280 x 720 pixels</li>
+                        <li>JavaScript activé dans le navigateur</li>
+                        <li>Cookies activés pour la gestion de session</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 2: Accès à la Plateforme -->
+        <section id="acces" class="section">
+            <div class="section-header">
+                <h2><span class="section-icon">🔐</span> 2. Accès à la Plateforme</h2>
+            </div>
+            <div class="section-content">
+
+                <div class="subsection">
+                    <h3>2.1 URL d'Accès</h3>
+                    <p>La plateforme est accessible via l'adresse suivante :</p>
+                    <div class="info-box success">
+                        <p style="text-align: center; font-size: 1.2em;">
+                            <strong>https://troisieme-plaque.dgtt.cg</strong>
+                        </p>
+                    </div>
+                    <p>En environnement de développement : <code>http://localhost:3000</code></p>
+                </div>
+
+                <div class="subsection">
+                    <h3>2.2 Page de Connexion</h3>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img src="guide-screenshots/01-login.png" alt="Page de connexion" style="max-width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+                    <p>La page de connexion présente :</p>
+                    <ul>
+                        <li>L'en-tête officiel avec les armoiries et le logo DGTT</li>
+                        <li>Un formulaire de connexion centré</li>
+                        <li>Le champ <strong>Adresse email</strong> (format : nom@domaine.cg)</li>
+                        <li>Le champ <strong>Mot de passe</strong> (masqué par défaut)</li>
+                        <li>Un bouton <strong>Se connecter</strong></li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>2.3 Procédure de Connexion</h3>
+                    <ol class="steps">
+                        <li>
+                            <strong>Ouvrez votre navigateur</strong> et accédez à l'URL de la plateforme.
+                        </li>
+                        <li>
+                            <strong>Saisissez votre adresse email</strong> dans le champ correspondant. 
+                            Exemple : <code>agent@dgtt.cg</code>
+                        </li>
+                        <li>
+                            <strong>Entrez votre mot de passe</strong>. Celui-ci est sensible à la casse (majuscules/minuscules).
+                        </li>
+                        <li>
+                            <strong>Cliquez sur "Se connecter"</strong> ou appuyez sur la touche <kbd>Entrée</kbd>.
+                        </li>
+                        <li>
+                            <strong>Redirection automatique</strong> : Vous serez redirigé vers votre tableau de bord 
+                            en fonction de votre rôle.
+                        </li>
+                    </ol>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Attention</div>
+                        <p>Après <strong>5 tentatives de connexion échouées</strong>, votre compte sera temporairement 
+                        bloqué pendant 1 minute. Attendez avant de réessayer.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>2.4 En Cas de Problème de Connexion</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Problème</th>
+                                <th>Solution</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Message "Email ou mot de passe incorrect"</td>
+                                <td>Vérifiez la saisie de vos identifiants. Attention aux majuscules.</td>
+                            </tr>
+                            <tr>
+                                <td>Page qui ne charge pas</td>
+                                <td>Vérifiez votre connexion Internet. Essayez de rafraîchir avec <kbd>Ctrl</kbd>+<kbd>F5</kbd></td>
+                            </tr>
+                            <tr>
+                                <td>Compte bloqué</td>
+                                <td>Attendez 1 minute, puis réessayez. Contactez l'administrateur si le problème persiste.</td>
+                            </tr>
+                            <tr>
+                                <td>Mot de passe oublié</td>
+                                <td>Contactez votre administrateur DGTT pour réinitialiser votre mot de passe.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 3: Interface Générale -->
+        <section id="interface" class="section">
+            <div class="section-header">
+                <h2><span class="section-icon">🖥️</span> 3. Interface Générale</h2>
+            </div>
+            <div class="section-content">
+
+                <div class="subsection">
+                    <h3>3.1 Structure de l'Interface</h3>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img src="guide-screenshots/02-admin-dashboard.png" alt="Structure de l'interface" style="max-width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+                    <p>L'interface est composée de trois zones principales :</p>
+                    <ul>
+                        <li><strong>Barre de navigation supérieure</strong> : Logo, titre, notifications, profil utilisateur</li>
+                        <li><strong>Menu latéral gauche</strong> : Navigation vers les différentes sections</li>
+                        <li><strong>Zone de contenu centrale</strong> : Affichage des données et formulaires</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>3.2 Barre de Navigation Supérieure</h3>
+                    <p>Éléments de la barre de navigation :</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Élément</th>
+                                <th>Description</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>🏛️ Logo DGTT</td>
+                                <td>Logo officiel</td>
+                                <td>Cliquer pour retourner au tableau de bord</td>
+                            </tr>
+                            <tr>
+                                <td>🔔 Notifications</td>
+                                <td>Icône avec badge numérique</td>
+                                <td>Cliquer pour voir les notifications non lues</td>
+                            </tr>
+                            <tr>
+                                <td>👤 Profil</td>
+                                <td>Nom de l'utilisateur connecté</td>
+                                <td>Cliquer pour accéder au menu (profil, déconnexion)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="subsection">
+                    <h3>3.3 Menu Latéral</h3>
+                    <p>Le menu latéral s'adapte à votre rôle. Voici les éléments communs :</p>
+                    <ul>
+                        <li><strong>📊 Tableau de bord</strong> : Vue d'ensemble et statistiques</li>
+                        <li><strong>📋 Sections spécifiques</strong> : Varient selon le rôle</li>
+                        <li><strong>🚪 Déconnexion</strong> : Fermer la session</li>
+                    </ul>
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Astuce</div>
+                        <p>Sur les écrans de petite taille, le menu latéral peut être réduit en cliquant sur l'icône 
+                        hamburger (≡) pour gagner de l'espace.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>3.4 Zone de Notifications</h3>
+                    <p>Les notifications vous informent en temps réel des événements importants :</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Couleur</th>
+                                <th>Exemple</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Information</td>
+                                <td>🔵 Bleu</td>
+                                <td>Nouvelle allocation de stock reçue</td>
+                            </tr>
+                            <tr>
+                                <td>Succès</td>
+                                <td>🟢 Vert</td>
+                                <td>Installation validée avec succès</td>
+                            </tr>
+                            <tr>
+                                <td>Avertissement</td>
+                                <td>🟡 Jaune</td>
+                                <td>Stock faible - moins de 50 plaques</td>
+                            </tr>
+                            <tr>
+                                <td>Erreur</td>
+                                <td>🔴 Rouge</td>
+                                <td>Réclamation urgente à traiter</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="subsection">
+                    <h3>3.5 Déconnexion</h3>
+                    <ol class="steps">
+                        <li>
+                            <strong>Cliquez sur votre nom</strong> dans la barre de navigation supérieure.
+                        </li>
+                        <li>
+                            <strong>Sélectionnez "Déconnexion"</strong> dans le menu déroulant.
+                        </li>
+                        <li>
+                            <strong>Confirmation</strong> : Vous serez redirigé vers la page de connexion.
+                        </li>
+                    </ol>
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Sécurité</div>
+                        <p>Pensez à vous déconnecter après chaque session, surtout sur un ordinateur partagé. 
+                        La session expire automatiquement après 2 heures d'inactivité.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 4.1: Guide Admin DGTT -->
+        <section id="admin" class="section">
+            <div class="section-header">
+                <h2><span class="section-icon">👑</span> 4.1 Guide Admin DGTT</h2>
+            </div>
+            <div class="section-content">
+                <p><span class="role-badge admin">Admin DGTT</span> - Accès complet au système</p>
+
+                <div class="subsection">
+                    <h3>4.1.1 Tableau de Bord</h3>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img src="guide-screenshots/02-admin-dashboard.png" alt="Tableau de bord Admin" style="max-width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+                    <p>Le tableau de bord affiche :</p>
+                    <ul>
+                        <li><strong>Statistiques globales</strong> : Nombre total de plaques, stock disponible, installations, réclamations</li>
+                        <li><strong>Graphiques</strong> : Évolution des installations, répartition des plaques par statut</li>
+                        <li><strong>Actions récentes</strong> : Dernières opérations effectuées dans le système</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.1.2 Gestion des Utilisateurs</h3>
+                    <p>Accès : <code>Menu → Utilisateurs</code></p>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img src="guide-screenshots/03-admin-users.png" alt="Gestion des utilisateurs" style="max-width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+
+                    <h4>Créer un nouvel utilisateur</h4>
+                    <ol class="steps">
+                        <li>Cliquez sur <strong>"+ Nouvel utilisateur"</strong></li>
+                        <li>Remplissez le formulaire :
+                            <ul>
+                                <li>Nom complet</li>
+                                <li>Adresse email (unique)</li>
+                                <li>Mot de passe (min. 8 caractères)</li>
+                                <li>Rôle (Admin, Chef de Service, Agent, etc.)</li>
+                            </ul>
+                        </li>
+                        <li>Cliquez sur <strong>"Enregistrer"</strong></li>
+                    </ol>
+
+                    <h4>Modifier un utilisateur</h4>
+                    <ol class="steps">
+                        <li>Dans la liste, cliquez sur l'icône <strong>✏️ Modifier</strong></li>
+                        <li>Modifiez les informations souhaitées</li>
+                        <li>Cliquez sur <strong>"Sauvegarder"</strong></li>
+                    </ol>
+
+                    <div class="info-box danger">
+                        <div class="info-box-title">🚫 Attention</div>
+                        <p>La suppression d'un utilisateur est irréversible. L'utilisateur ne pourra plus se connecter. 
+                        Préférez la désactivation si vous souhaitez conserver l'historique.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.1.3 Gestion du Stock</h3>
+                    <p>Accès : <code>Menu → Stock</code></p>
+
+                    <h4>Vue d'ensemble du stock</h4>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img src="guide-screenshots/04-admin-stock.png" alt="Gestion du stock" style="max-width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+
+                    <h4>Créer un nouveau lot</h4>
+                    <ol class="steps">
+                        <li>Cliquez sur <strong>"+ Nouveau lot"</strong></li>
+                        <li>Remplissez les informations :
+                            <ul>
+                                <li>Numéro de lot (ex: LOT-2024-001)</li>
+                                <li>Quantité de plaques</li>
+                                <li>Fournisseur</li>
+                                <li>Date de réception</li>
+                            </ul>
+                        </li>
+                        <li>Cliquez sur <strong>"Créer le lot"</strong></li>
+                        <li>Les plaques sont automatiquement générées avec des codes RFID et QR uniques</li>
+                    </ol>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.1.4 Allocations aux Agréés</h3>
+                    <p>Accès : <code>Menu → Allocations</code></p>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img src="guide-screenshots/05-admin-allocations.png" alt="Allocations de stock" style="max-width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+
+                    <h4>Allouer des plaques</h4>
+                    <ol class="steps">
+                        <li>Sélectionnez le <strong>lot source</strong></li>
+                        <li>Choisissez l'<strong>agréé principal</strong> destinataire</li>
+                        <li>Indiquez la <strong>quantité</strong> à transférer</li>
+                        <li>Ajoutez des <strong>notes</strong> si nécessaire</li>
+                        <li>Cliquez sur <strong>"Confirmer l'allocation"</strong></li>
+                    </ol>
+
+                    <div class="info-box success">
+                        <div class="info-box-title">✅ Traçabilité</div>
+                        <p>Chaque allocation est enregistrée dans le journal d'audit avec la date, 
+                        l'heure et l'utilisateur qui l'a effectuée.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.1.5 Journal d'Audit</h3>
+                    <p>Accès : <code>Menu → Audit Logs</code></p>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img src="guide-screenshots/06-admin-audit.png" alt="Journal d'audit" style="max-width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+                    <p>Le journal d'audit permet de :</p>
+                    <ul>
+                        <li><strong>Consulter</strong> toutes les opérations effectuées</li>
+                        <li><strong>Filtrer</strong> par utilisateur, action, période</li>
+                        <li><strong>Exporter</strong> les données en CSV pour analyse</li>
+                        <li><strong>Imprimer</strong> des rapports officiels</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.1.6 Business Intelligence</h3>
+                    <p>Accès : <code>Menu → BI</code></p>
+                    <p>Cette section intègre un tableau de bord analytique avancé permettant :</p>
+                    <ul>
+                        <li>Visualisation des tendances</li>
+                        <li>Rapports personnalisés</li>
+                        <li>Indicateurs de performance (KPI)</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 4.2: Guide Chef de Service -->
+        <section id="chef" class="section">
+            <div class="section-header">
+                <h2><span class="section-icon">📋</span> 4.2 Guide Chef de Service DGTT</h2>
+            </div>
+            <div class="section-content">
+                <p><span class="role-badge chef">Chef de Service</span> - Supervision et validation</p>
+
+                <div class="subsection">
+                    <h3>4.2.1 Tableau de Bord</h3>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img src="guide-screenshots/07-chef-dashboard.png" alt="Tableau de bord Chef de Service" style="max-width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+                    <p>Votre tableau de bord affiche :</p>
+                    <ul>
+                        <li><strong>Installations en attente</strong> de validation</li>
+                        <li><strong>Réclamations urgentes</strong> à traiter</li>
+                        <li><strong>Statistiques du jour</strong> : validations, rejets</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.2.2 Validation des Installations</h3>
+                    <p>Accès : <code>Menu → Installations</code></p>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img src="guide-screenshots/08-chef-installations.png" alt="Validation des installations" style="max-width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+
+                    <h4>Valider une installation</h4>
+                    <ol class="steps">
+                        <li>Consultez les <strong>détails de l'installation</strong> (véhicule)</li>
+                        <li>Vérifiez la <strong>conformité</strong> des informations</li>
+                        <li>Cliquez sur <strong>"Valider"</strong></li>
+                        <li>Une notification est envoyée au point de vente</li>
+                    </ol>
+
+                    <h4>Rejeter une installation</h4>
+                    <ol class="steps">
+                        <li>Cliquez sur <strong>"Rejeter"</strong></li>
+                        <li>Indiquez le <strong>motif du rejet</strong> (obligatoire)</li>
+                        <li>Cliquez sur <strong>"Confirmer le rejet"</strong></li>
+                        <li>Le point de vente est notifié et peut corriger l'installation</li>
+                    </ol>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Conseil</div>
+                        <p>Vérifiez toujours que les informations saisies sont correctes et correspondent au véhicule.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.2.3 Gestion des Réclamations</h3>
+                    <p>Accès : <code>Menu → Réclamations</code></p>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img src="guide-screenshots/09-chef-complaints.png" alt="Gestion des réclamations" style="max-width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+
+                    <h4>Traiter une réclamation</h4>
+                    <ol class="steps">
+                        <li>Ouvrez la <strong>réclamation</strong> en cliquant sur son numéro</li>
+                        <li>Consultez les <strong>détails</strong> de la réclamation</li>
+                        <li>Si nécessaire, <strong>assignez</strong> un agent pour le suivi</li>
+                        <li>Après résolution, cliquez sur <strong>"Marquer comme résolu"</strong></li>
+                    </ol>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Priorité</th>
+                                <th>Couleur</th>
+                                <th>Délai de traitement</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Urgente</td>
+                                <td>🔴 Rouge</td>
+                                <td>24 heures</td>
+                            </tr>
+                            <tr>
+                                <td>Haute</td>
+                                <td>🟠 Orange</td>
+                                <td>48 heures</td>
+                            </tr>
+                            <tr>
+                                <td>Moyenne</td>
+                                <td>🟡 Jaune</td>
+                                <td>1 semaine</td>
+                            </tr>
+                            <tr>
+                                <td>Basse</td>
+                                <td>🟢 Vert</td>
+                                <td>2 semaines</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.2.4 Invalidation des Plaques</h3>
+                    <p>Accès : <code>Menu → Plaques Invalidées</code></p>
+                    <p>Cette section permet de gérer les plaques qui ont été dissociées de leur véhicule 
+                    (suite à vol, perte, ou changement de véhicule).</p>
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ Important</div>
+                        <p>L'invalidation d'une plaque est une opération sensible. Elle rend la plaque 
+                        inutilisable et déclenche une alerte en cas de contrôle routier.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 4.3: Guide Agent DGTT -->
+        <section id="agent" class="section">
+            <div class="section-header">
+                <h2><span class="section-icon">👤</span> 4.3 Guide Agent DGTT</h2>
+            </div>
+            <div class="section-content">
+                <p><span class="role-badge agent">Agent DGTT</span> - Opérations quotidiennes</p>
+
+                <div class="subsection">
+                    <h3>4.3.1 Tableau de Bord</h3>
+                    <p>Votre tableau de bord affiche :</p>
+                    <ul>
+                        <li><strong>Tâches du jour</strong> : réclamations à traiter</li>
+                        <li><strong>Statistiques personnelles</strong> : réclamations enregistrées</li>
+                        <li><strong>Accès rapide</strong> aux formulaires fréquents</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.3.2 Enregistrement des Réclamations</h3>
+                    <p>Accès : <code>Menu → Réclamations → Nouvelle</code></p>
+
+                    <h4>Créer une nouvelle réclamation</h4>
+                    <ol class="steps">
+                        <li>Cliquez sur <strong>"Nouvelle réclamation"</strong></li>
+                        <li>Remplissez les <strong>informations du citoyen</strong> :
+                            <ul>
+                                <li>Nom complet</li>
+                                <li>Numéro de téléphone</li>
+                                <li>Adresse (optionnel)</li>
+                            </ul>
+                        </li>
+                        <li>Sélectionnez le <strong>type de réclamation</strong> :
+                            <ul>
+                                <li>Plaque endommagée</li>
+                                <li>Plaque perdue</li>
+                                <li>Plaque volée</li>
+                                <li>Installation incorrecte</li>
+                                <li>Autre</li>
+                            </ul>
+                        </li>
+                        <li>Rédigez une <strong>description détaillée</strong></li>
+                        <li>Définissez la <strong>priorité</strong></li>
+                        <li>Cliquez sur <strong>"Enregistrer"</strong></li>
+                    </ol>
+
+                    <div class="info-box success">
+                        <div class="info-box-title">✅ Numéro de réclamation</div>
+                        <p>Un numéro unique est automatiquement attribué (ex: REC-2024-00123). 
+                        Communiquez-le au citoyen pour le suivi.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.3.3 Historique des Actions</h3>
+                    <p>Accès : <code>Menu → Historique</code></p>
+                    <p>Consultez toutes les réclamations que vous avez enregistrées avec leur statut actuel.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 4.4: Guide Agréé Principal -->
+        <section id="main-agent" class="section">
+            <div class="section-header">
+                <h2><span class="section-icon">🏢</span> 4.4 Guide Agréé Principal</h2>
+            </div>
+            <div class="section-content">
+                <p><span class="role-badge main-agent">Agréé Principal</span> - Distribution régionale</p>
+
+                <div class="subsection">
+                    <h3>4.4.1 Tableau de Bord</h3>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img src="guide-screenshots/07-chef-dashboard.png" alt="Tableau de bord Agréé Principal" style="max-width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+                    <p>Votre tableau de bord affiche :</p>
+                    <ul>
+                        <li><strong>Stock disponible</strong> : nombre de plaques en votre possession</li>
+                        <li><strong>Points de vente</strong> : liste et statut de votre réseau</li>
+                        <li><strong>Alertes</strong> : stock faible, points de vente inactifs</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.4.2 Gestion des Points de Vente</h3>
+                    <p>Accès : <code>Menu → Points de Vente</code></p>
+
+                    <h4>Créer un point de vente</h4>
+                    <ol class="steps">
+                        <li>Cliquez sur <strong>"+ Nouveau point de vente"</strong></li>
+                        <li>Remplissez les informations :
+                            <ul>
+                                <li>Nom du point de vente</li>
+                                <li>Adresse complète</li>
+                                <li>Téléphone</li>
+                                <li>Email</li>
+                                <li>Personne de contact</li>
+                            </ul>
+                        </li>
+                        <li>Cliquez sur <strong>"Créer"</strong></li>
+                        <li>Un code unique est généré (ex: POS-0015)</li>
+                    </ol>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.4.3 Transfert de Plaques</h3>
+                    <p>Accès : <code>Menu → Transferts</code></p>
+
+                    <h4>Transférer des plaques vers un point de vente</h4>
+                    <ol class="steps">
+                        <li>Sélectionnez le <strong>point de vente</strong> destinataire</li>
+                        <li>Indiquez la <strong>quantité</strong> de plaques à transférer</li>
+                        <li>Ajoutez des <strong>notes</strong> si nécessaire</li>
+                        <li>Cliquez sur <strong>"Confirmer le transfert"</strong></li>
+                    </ol>
+
+                    <div class="info-box note">
+                        <div class="info-box-title">💡 Information</div>
+                        <p>Le transfert est immédiat. Le point de vente peut utiliser les plaques dès réception.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.4.4 Suivi des Installations</h3>
+                    <p>Accès : <code>Menu → Installations</code></p>
+                    <p>Consultez toutes les installations effectuées par vos points de vente :</p>
+                    <ul>
+                        <li>Filtrer par point de vente</li>
+                        <li>Filtrer par période</li>
+                        <li>Voir les détails de chaque installation</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 4.5: Guide Point de Vente -->
+        <section id="pos" class="section">
+            <div class="section-header">
+                <h2><span class="section-icon">🏪</span> 4.5 Guide Point de Vente</h2>
+            </div>
+            <div class="section-content">
+                <p><span class="role-badge pos">Point de Vente</span> - Installation sur véhicules</p>
+
+                <div class="subsection">
+                    <h3>4.5.1 Tableau de Bord</h3>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img src="guide-screenshots/10-pos-dashboard.png" alt="Tableau de bord Point de Vente" style="max-width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+                    <p>Votre tableau de bord affiche :</p>
+                    <ul>
+                        <li><strong>Stock local</strong> : plaques disponibles pour installation</li>
+                        <li><strong>Installations du jour</strong> : compteur et liste</li>
+                        <li><strong>En attente</strong> : installations soumises non validées</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.5.2 Nouvelle Installation</h3>
+                    <p>Accès : <code>Menu → Installations → Nouvelle</code></p>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img src="guide-screenshots/11-pos-new-installation.png" alt="Nouvelle installation" style="max-width: 100%; border: 1px solid #e0e0e0; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    </div>
+
+                    <h4>Étape 1 : Sélection de la plaque</h4>
+                    <ol class="steps">
+                        <li>Cliquez sur <strong>"Nouvelle installation"</strong></li>
+                        <li>Sélectionnez une plaque disponible dans la liste</li>
+                        <li>Ou scannez le <strong>code QR</strong> de la plaque</li>
+                    </ol>
+
+                    <h4>Étape 2 : Informations du véhicule</h4>
+                    <ol class="steps">
+                        <li>Saisissez le <strong>numéro de châssis</strong></li>
+                        <li>Indiquez l'<strong>immatriculation actuelle</strong></li>
+                        <li>Renseignez la <strong>marque</strong> et le <strong>modèle</strong></li>
+                        <li>Indiquez l'<strong>année</strong> de fabrication</li>
+                        <li>Précisez la <strong>couleur</strong></li>
+                    </ol>
+
+                    <h4>Étape 3 : Informations du propriétaire</h4>
+                    <ol class="steps">
+                        <li>Saisissez le <strong>nom complet</strong> du propriétaire</li>
+                        <li>Indiquez le <strong>numéro de téléphone</strong></li>
+                        <li>Renseignez l'<strong>adresse</strong></li>
+                        <li>Notez le <strong>numéro de pièce d'identité</strong></li>
+                    </ol>
+
+                    <h4>Étape 4 : Validation</h4>
+                    <ol class="steps">
+                        <li>Vérifiez les informations saisies</li>
+                        <li>Cliquez sur <strong>"Soumettre l'installation"</strong></li>
+                    </ol>
+
+                    <div class="info-box success">
+                        <div class="info-box-title">✅ Soumission réussie</div>
+                        <p>L'installation est envoyée au Chef de Service pour validation. Vous serez 
+                        notifié du résultat (validation ou rejet).</p>
+                    </div>
+
+                    <div class="info-box warning">
+                        <div class="info-box-title">⚠️ En cas de rejet</div>
+                        <p>Si l'installation est rejetée, le motif sera indiqué. Corrigez les 
+                        informations et soumettez à nouveau.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>4.5.3 Historique des Installations</h3>
+                    <p>Accès : <code>Menu → Installations → Historique</code></p>
+                    <p>Consultez toutes vos installations avec leur statut :</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Statut</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>🟡 En attente</td>
+                                <td>Soumise, en attente de validation</td>
+                            </tr>
+                            <tr>
+                                <td>🟢 Validée</td>
+                                <td>Approuvée par le Chef de Service</td>
+                            </tr>
+                            <tr>
+                                <td>🔴 Rejetée</td>
+                                <td>Refusée - voir le motif pour correction</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 5: Procédures Détaillées -->
+        <section id="procedures" class="section">
+            <div class="section-header">
+                <h2><span class="section-icon">📝</span> 5. Procédures Détaillées</h2>
+            </div>
+            <div class="section-content">
+
+                <div class="subsection">
+                    <h3>5.1 Création d'un Lot de Plaques</h3>
+                    <p><span class="role-badge admin">Admin DGTT</span></p>
+                    <ol class="steps">
+                        <li>Connectez-vous en tant qu'<strong>Admin DGTT</strong></li>
+                        <li>Accédez à <code>Menu → Stock → Nouveau lot</code></li>
+                        <li>Remplissez le formulaire :
+                            <ul>
+                                <li><strong>Numéro de lot</strong> : Format LOT-YYYY-XXX</li>
+                                <li><strong>Quantité</strong> : Nombre de plaques</li>
+                                <li><strong>Fournisseur</strong> : Nom du fournisseur</li>
+                                <li><strong>Date de réception</strong> : Date effective</li>
+                            </ul>
+                        </li>
+                        <li>Cliquez sur <strong>"Créer le lot"</strong></li>
+                        <li>Le système génère automatiquement les plaques avec :
+                            <ul>
+                                <li>Numéro de plaque unique (CG-XXX-YYY)</li>
+                                <li>Code RFID unique</li>
+                                <li>Code QR unique</li>
+                            </ul>
+                        </li>
+                        <li>Une entrée est créée dans le journal d'audit</li>
+                    </ol>
+                </div>
+
+                <div class="subsection">
+                    <h3>5.2 Allocation de Plaques à un Agréé Principal</h3>
+                    <p><span class="role-badge admin">Admin DGTT</span></p>
+                    <ol class="steps">
+                        <li>Accédez à <code>Menu → Allocations</code></li>
+                        <li>Sélectionnez le <strong>lot source</strong></li>
+                        <li>Choisissez l'<strong>agréé principal</strong> destinataire</li>
+                        <li>Indiquez la <strong>quantité</strong> (vérifiez le stock disponible)</li>
+                        <li>Ajoutez des <strong>notes</strong> (optionnel)</li>
+                        <li>Cliquez sur <strong>"Confirmer l'allocation"</strong></li>
+                        <li>L'agréé principal reçoit une <strong>notification</strong></li>
+                        <li>Le stock est automatiquement mis à jour</li>
+                    </ol>
+                </div>
+
+                <div class="subsection">
+                    <h3>5.3 Installation d'une Plaque sur Véhicule</h3>
+                    <p><span class="role-badge pos">Point de Vente</span> + <span class="role-badge chef">Chef de Service</span></p>
+                    
+                    <h4>Phase 1 : Saisie par le Point de Vente</h4>
+                    <ol class="steps">
+                        <li>Le point de vente sélectionne une plaque disponible</li>
+                        <li>Il saisit les informations du véhicule et du propriétaire</li>
+                        <li>Il soumet l'installation → Statut : <strong>En attente</strong></li>
+                    </ol>
+
+                    <h4>Phase 2 : Validation par le Chef de Service</h4>
+                    <ol class="steps">
+                        <li>Le Chef de Service reçoit une notification</li>
+                        <li>Il vérifie les informations saisies</li>
+                        <li>Il <strong>valide</strong> ou <strong>rejette</strong> avec motif</li>
+                        <li>Le point de vente est notifié du résultat</li>
+                    </ol>
+
+                    <div class="info-box success">
+                        <div class="info-box-title">✅ Installation validée</div>
+                        <p>La plaque passe au statut "Installée". Le récépissé officiel est généré.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>5.4 Traitement d'une Réclamation</h3>
+                    <p><span class="role-badge agent">Agent DGTT</span> + <span class="role-badge chef">Chef de Service</span></p>
+                    <ol class="steps">
+                        <li><strong>Enregistrement</strong> : L'agent DGTT enregistre la réclamation du citoyen</li>
+                        <li><strong>Attribution</strong> : Le Chef de Service assigne un agent si nécessaire</li>
+                        <li><strong>Examen</strong> : L'agent vérifie les informations</li>
+                        <li><strong>Validation</strong> : Le Chef de Service valide ou rejette</li>
+                        <li><strong>Résolution</strong> : La réclamation est clôturée avec les actions prises</li>
+                    </ol>
+                </div>
+
+                <div class="subsection">
+                    <h3>5.5 Impression d'un Rapport</h3>
+                    <p>Disponible sur toutes les pages de liste (Audit logs, Allocations, Installations, etc.)</p>
+                    <ol class="steps">
+                        <li>Appliquez les <strong>filtres</strong> souhaités</li>
+                        <li>Cliquez sur le bouton <strong>"Imprimer"</strong> 🖨️</li>
+                        <li>Une nouvelle fenêtre s'ouvre avec le rapport formaté</li>
+                        <li>Le rapport inclut :
+                            <ul>
+                                <li>En-tête officiel (armoiries, logo DGTT)</li>
+                                <li>Barre tricolore</li>
+                                <li>Titre et date d'impression</li>
+                                <li>Statistiques récapitulatives</li>
+                                <li>Tableau de données</li>
+                                <li>Pied de page avec coordonnées DGTT</li>
+                            </ul>
+                        </li>
+                        <li>Utilisez <kbd>Ctrl</kbd>+<kbd>P</kbd> ou le menu du navigateur pour imprimer</li>
+                        <li>Choisissez <strong>"Enregistrer en PDF"</strong> pour un fichier numérique</li>
+                    </ol>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 6: Annexes -->
+        <section id="annexes" class="section">
+            <div class="section-header">
+                <h2><span class="section-icon">📚</span> 6. Annexes</h2>
+            </div>
+            <div class="section-content">
+
+                <div class="subsection">
+                    <h3>6.1 Glossaire des Termes</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Terme</th>
+                                <th>Définition</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Allocation</strong></td>
+                                <td>Transfert de plaques de la DGTT vers un agréé principal</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Agréé Principal</strong></td>
+                                <td>Distributeur régional autorisé à recevoir des plaques de la DGTT</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Code RFID</strong></td>
+                                <td>Code unique intégré dans la plaque pour identification électronique</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Code QR</strong></td>
+                                <td>Code-barres 2D permettant de scanner la plaque avec un smartphone</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Installation</strong></td>
+                                <td>Action de poser une plaque sur un véhicule</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Invalidation</strong></td>
+                                <td>Action de rendre une plaque inutilisable (suite à vol, perte)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lot</strong></td>
+                                <td>Groupe de plaques reçues en une seule livraison</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Point de Vente</strong></td>
+                                <td>Établissement habilité à installer les plaques sur les véhicules</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Réclamation</strong></td>
+                                <td>Demande d'un citoyen concernant une plaque (perte, vol, dommage)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Transfert</strong></td>
+                                <td>Mouvement de plaques d'un agréé principal vers un point de vente</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="subsection">
+                    <h3>6.2 Statuts des Plaques</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Statut</th>
+                                <th>Code</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>🟢 En stock</td>
+                                <td><code>in_stock</code></td>
+                                <td>Disponible au stock central DGTT</td>
+                            </tr>
+                            <tr>
+                                <td>🔵 Allouée</td>
+                                <td><code>allocated</code></td>
+                                <td>Attribuée à un agréé principal ou point de vente</td>
+                            </tr>
+                            <tr>
+                                <td>🟣 Installée</td>
+                                <td><code>installed</code></td>
+                                <td>Posée sur un véhicule et validée</td>
+                            </tr>
+                            <tr>
+                                <td>⚫ Invalidée</td>
+                                <td><code>invalidated</code></td>
+                                <td>Dissociée du véhicule, inutilisable</td>
+                            </tr>
+                            <tr>
+                                <td>🟡 Perdue</td>
+                                <td><code>lost</code></td>
+                                <td>Déclarée perdue par le propriétaire</td>
+                            </tr>
+                            <tr>
+                                <td>🔴 Endommagée</td>
+                                <td><code>damaged</code></td>
+                                <td>Physiquement abîmée, à remplacer</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="subsection">
+                    <h3>6.3 Codes d'Erreur Courants</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Erreur</th>
+                                <th>Signification</th>
+                                <th>Solution</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>401</td>
+                                <td>Session expirée</td>
+                                <td>Reconnectez-vous à la plateforme</td>
+                            </tr>
+                            <tr>
+                                <td>403</td>
+                                <td>Accès refusé</td>
+                                <td>Vous n'avez pas les droits pour cette action</td>
+                            </tr>
+                            <tr>
+                                <td>404</td>
+                                <td>Ressource introuvable</td>
+                                <td>L'élément demandé n'existe pas</td>
+                            </tr>
+                            <tr>
+                                <td>422</td>
+                                <td>Données invalides</td>
+                                <td>Vérifiez les champs du formulaire</td>
+                            </tr>
+                            <tr>
+                                <td>429</td>
+                                <td>Trop de requêtes</td>
+                                <td>Attendez quelques secondes avant de réessayer</td>
+                            </tr>
+                            <tr>
+                                <td>500</td>
+                                <td>Erreur serveur</td>
+                                <td>Contactez le support technique</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="subsection">
+                    <h3>6.4 Raccourcis Clavier</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Raccourci</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><kbd>Ctrl</kbd>+<kbd>P</kbd></td>
+                                <td>Imprimer la page</td>
+                            </tr>
+                            <tr>
+                                <td><kbd>Ctrl</kbd>+<kbd>F</kbd></td>
+                                <td>Rechercher dans la page</td>
+                            </tr>
+                            <tr>
+                                <td><kbd>F5</kbd></td>
+                                <td>Rafraîchir la page</td>
+                            </tr>
+                            <tr>
+                                <td><kbd>Ctrl</kbd>+<kbd>F5</kbd></td>
+                                <td>Rafraîchir sans cache</td>
+                            </tr>
+                            <tr>
+                                <td><kbd>Entrée</kbd></td>
+                                <td>Soumettre un formulaire</td>
+                            </tr>
+                            <tr>
+                                <td><kbd>Échap</kbd></td>
+                                <td>Fermer une fenêtre modale</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="subsection">
+                    <h3>6.5 Contacts Support</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Contact</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Support Technique</td>
+                                <td>support@dgtt.cg</td>
+                            </tr>
+                            <tr>
+                                <td>Téléphone</td>
+                                <td>(+242) 06 408 06 95</td>
+                            </tr>
+                            <tr>
+                                <td>Adresse</td>
+                                <td>78 Boulevard Denis Sassou Nguesso, Brazzaville</td>
+                            </tr>
+                            <tr>
+                                <td>Horaires</td>
+                                <td>Lundi - Vendredi : 8h00 - 16h00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pied de Page -->
+    <footer class="footer">
+        <div class="tricolor-bar">
+            <div class="green"></div>
+            <div class="yellow"></div>
+            <div class="red"></div>
+        </div>
+        <p><strong>Direction Générale des Transports Terrestres</strong></p>
+        <p>Ministère des Transports, de l'Aviation Civile et de la Marine Marchande</p>
+        <p>78 Boulevard Denis Sassou Nguesso, Brazzaville</p>
+        <p>Tél: (+242) 06 408 06 95</p>
+        <div class="contact">
+            <p style="color: #50C786;">🟢 🟡 🔴</p>
+            <p><strong>République du Congo</strong></p>
+            <p><em>Unité - Travail - Progrès</em></p>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.8em;">
+            Guide Utilisateur v1.0 - Décembre 2024<br>
+            Document généré automatiquement - Tous droits réservés
+        </p>
+    </footer>
+
+</body>
+</html>
+
